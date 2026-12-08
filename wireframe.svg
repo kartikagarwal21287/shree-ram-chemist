@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1040" font-family="Arial, sans-serif" font-size="14">
+  <rect width="600" height="1040" fill="#fff"/>
+  <g fill="none" stroke="#333" stroke-width="2">
+    <rect x="20" y="15" width="560" height="25"/>
+    <rect x="20" y="48" width="560" height="45"/>
+    <rect x="20" y="105" width="560" height="170"/>
+    <rect x="340" y="120" width="220" height="140" stroke-dasharray="6 4"/>
+    <rect x="20" y="290" width="560" height="100"/>
+    <rect x="20" y="405" width="560" height="220"/>
+    <rect x="40" y="485" width="160" height="120"/><rect x="220" y="485" width="160" height="120"/><rect x="400" y="485" width="160" height="120"/>
+    <rect x="20" y="640" width="560" height="110"/>
+    <rect x="20" y="765" width="560" height="140"/>
+    <rect x="320" y="780" width="240" height="110"/>
+    <rect x="20" y="920" width="560" height="75"/>
+    <rect x="20" y="1005" width="560" height="28"/>
+  </g>
+  <g fill="#333">
+    <text x="35" y="33" font-size="12">HEADER: Search · SHREE RAM · Orders · Cart · Menu</text>
+    <text x="35" y="76">Delivery-time bar</text>
+    <text x="40" y="150" font-weight="bold">HERO: CARE YOU CAN TRUST</text><text x="40" y="180">[Order on WhatsApp] [Browse products]</text><text x="40" y="210">Scrolling category ticker</text>
+    <text x="355" y="185">Large headline</text>
+    <text x="40" y="330" font-weight="bold">ABOUT US: statement + highlights</text>
+    <text x="40" y="435" font-weight="bold">PRODUCTS: category tiles + search</text><text x="40" y="465">Filter chips; product grid with Add buttons</text>
+    <text x="65" y="550">Product card</text><text x="245" y="550">Product card</text><text x="425" y="550">Product card</text>
+    <text x="40" y="700" font-weight="bold">SERVICES: numbered 1-5 blocks</text>
+    <text x="40" y="800" font-weight="bold">ORDER</text><text x="40" y="825">Instructions</text><text x="360" y="840">Form → WhatsApp</text>
+    <text x="40" y="962" font-weight="bold">CONTACT: address, hours, Call / WhatsApp / Directions + map</text>
+    <text x="260" y="1024">FOOTER</text>
+  </g>
+</svg>
