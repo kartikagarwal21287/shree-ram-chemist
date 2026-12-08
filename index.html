@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ram Chemist & General Store</title>
+  <meta name="description" content="Medicines, health care, baby care, personal care and daily essentials. Order on WhatsApp." />
+  <meta name="theme-color" content="#F6E1CE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <!-- HEADER: search left · logo centre · menu right -->
+  <header class="header" id="top">
+    <a href="#products" class="h-link">⌕ Search</a>
+    <a href="#top" class="logo" data-bind="shortName">Shree Ram</a>
+    <div class="h-right">
+      <button class="h-link" id="orders-btn">Orders</button>
+      <button class="cart-btn" id="cart-btn" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+      <button class="h-link menu-btn" aria-expanded="false" aria-controls="overlay">Menu</button>
+    </div>
+  </header>
+  <div class="eta-bar" id="eta-bar">⚡ Delivery in <strong>15 minutes</strong> · Free delivery above ₹<span id="free-above"></span></div>
+
+  <!-- FULL-SCREEN MENU -->
+  <div class="overlay" id="overlay" hidden>
+    <nav class="overlay-nav">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#services">Services</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+      <a href="#" id="overlay-orders">My orders</a>
+    </nav>
+    <p class="overlay-foot"><span data-bind="hours"></span> · <a data-bind-href="tel" data-bind="phone"></a></p>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero cream">
+      <span class="tag reveal" data-bind="name"></span>
+      <h1 class="giant split">Care you can trust</h1>
+      <p class="hero-sub reveal" data-bind="intro"></p>
+      <div class="hero-cta reveal">
+        <a href="#order" class="pill">Order on WhatsApp</a>
+        <a href="#products" class="pill pill-outline">Browse products</a>
+      </div>
+      <div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+    </section>
+
+    <!-- STATEMENT / ABOUT -->
+    <section id="about" class="statement plum">
+      <span class="tag tag-light reveal">Since day one</span>
+      <p class="statement-text split" data-bind="about"></p>
+      <ul class="facts" id="highlights"></ul>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="section cream">
+      <div class="sec-head">
+        <span class="tag reveal">What we stock</span>
+        <h2 class="big split">Everything your family needs</h2>
+        <p class="reveal">Add to cart and get it delivered in minutes. Prices shown are indicative MRPs for this demo.</p>
+      </div>
+      <div class="cat-tiles" id="cat-tiles"></div>
+      <input id="search" class="search" type="search" placeholder="Search: atta, diapers, paracetamol, BP monitor…" aria-label="Search products" />
+      <div class="filters" id="filters"></div>
+      <div id="catalogue"></div>
+      <p class="empty" id="empty" hidden>Not listed? Ask us on WhatsApp, we can usually arrange it within a day.</p>
+    </section>
+
+    <!-- SERVICES: numbered blocks -->
+    <section id="services" class="section plum">
+      <div class="sec-head">
+        <span class="tag tag-light reveal">Forge your routine</span>
+        <h2 class="big split">The care we follow</h2>
+        <p class="reveal">Simple services that save you a trip and keep your family's medicines on time.</p>
+      </div>
+      <div class="numbered" id="services-grid"></div>
+    </section>
+
+    <!-- TESTIMONIALS (hidden automatically if none are added) -->
+    <section id="reviews" class="section cream" hidden>
+      <div class="sec-head">
+        <span class="tag reveal">Neighbours say</span>
+        <h2 class="big split">Trusted side by side</h2>
+      </div>
+      <div class="grid" id="reviews-grid"></div>
+    </section>
+
+    <!-- ORDER -->
+    <section id="order" class="section red">
+      <div class="two-col">
+        <div>
+          <span class="tag tag-light reveal">Let us help</span>
+          <h2 class="big split">Order in a minute</h2>
+          <p class="reveal">Fill in the form and it opens WhatsApp with your order ready to send. We reply to confirm availability, price and delivery time.</p>
+          <p class="note reveal">For prescription medicines, attach a photo of your prescription in the chat. Prescription medicines are given only against a valid doctor's prescription.</p>
+        </div>
+        <form id="order-form" class="form" novalidate>
+          <label>Your name<input name="name" required /></label>
+          <label>Phone number<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" /></label>
+          <label>Category<select name="category" id="cat-select" required></select></label>
+          <label>Items needed (name and quantity)<textarea name="items" rows="3" required></textarea></label>
+          <div class="row">
+            <label>Delivery or pickup?
+              <select name="mode"><option>Home delivery</option><option>Store pickup</option></select>
+            </label>
+            <label>Area / landmark<input name="area" /></label>
+          </div>
+          <button class="pill pill-dark" type="submit">Send on WhatsApp</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section cream">
+      <div class="two-col">
+        <div>
+          <span class="tag reveal">Visit us</span>
+          <h2 class="big split">Right around the corner</h2>
+          <dl class="info reveal">
+            <dt>Address</dt><dd data-bind="address"></dd>
+            <dt>Hours</dt><dd data-bind="hours"></dd>
+            <dt>Phone</dt><dd><a data-bind-href="tel" data-bind="phone"></a></dd>
+          </dl>
+          <div class="hero-cta reveal">
+            <a class="pill" data-bind-href="tel">Call now</a>
+            <a class="pill pill-outline" data-bind-href="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="pill pill-outline" data-bind-href="directions" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </div>
+        <iframe id="map" class="map reveal" title="Store location map" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer plum">
+    <p class="footer-logo" data-bind="name"></p>
+    <div class="footer-links">
+      <a href="#about">About</a><a href="#products">Products</a><a href="#services">Services</a><a href="#order">Order</a><a href="#contact">Contact</a>
+    </div>
+    <hr />
+    <p class="small">© <span id="year"></span> <span data-bind="name"></span>. Information on this site is not medical advice. Website built as a student project with the owner's permission.</p>
+  </footer>
+
+  <a class="wa-float" data-bind-href="whatsapp" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WA</a>
+
+  <!-- STICKY CART BAR (mobile-style, like quick-commerce apps) -->
+  <button class="cart-bar" id="cart-bar" hidden>
+    <span><strong id="bar-items">0 items</strong> · ₹<span id="bar-total">0</span></span>
+    <span>View cart →</span>
+  </button>
+
+  <!-- CART / CHECKOUT DRAWER -->
+  <div class="backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Cart" hidden>
+    <div class="drawer-head">
+      <h3 id="drawer-title">Your cart</h3>
+      <button class="x" id="drawer-close" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Step 1: cart -->
+    <div class="drawer-body" id="step-cart">
+      <div id="cart-items"></div>
+      <div class="bill" id="bill"></div>
+      <button class="pill full" id="to-checkout">Proceed to checkout</button>
+    </div>
+
+    <!-- Step 2: details -->
+    <form class="drawer-body checkout" id="step-details" hidden novalidate>
+      <label>Full name<input name="name" required /></label>
+      <label>Phone number<input name="phone" type="tel" required pattern="[0-9+ ]{10,15}" /></label>
+      <label>House / flat, street<input name="address" required /></label>
+      <label>Area / landmark<input name="area" required /></label>
+      <fieldset>
+        <legend>Payment</legend>
+        <label class="radio"><input type="radio" name="pay" value="Cash on delivery" checked /> Cash on delivery</label>
+        <label class="radio"><input type="radio" name="pay" value="UPI on delivery" /> UPI on delivery</label>
+      </fieldset>
+      <div class="bill" id="bill-2"></div>
+      <p class="form-msg" id="checkout-msg" role="status"></p>
+      <button class="pill full" type="submit">Place order</button>
+      <button class="link-btn" type="button" id="back-to-cart">← Back to cart</button>
+    </form>
+
+    <!-- Orders list -->
+    <div class="drawer-body" id="step-orders" hidden>
+      <div id="orders-list"></div>
+    </div>
+  </aside>
+
+  <!-- ORDER TRACKING SCREEN -->
+  <div class="tracker" id="tracker" hidden>
+    <div class="tracker-top">
+      <button class="x light" id="tracker-close" aria-label="Close tracking">✕</button>
+      <span class="tag tag-light" id="trk-id">Order</span>
+    </div>
+    <div class="tracker-grid">
+      <div>
+        <p class="trk-status" id="trk-status">Order placed</p>
+        <p class="trk-eta">Arriving in <strong id="trk-eta">15:00</strong></p>
+        <div class="progress"><div id="trk-progress"></div></div>
+        <ol class="steps" id="trk-steps"></ol>
+        <div class="rider" id="trk-rider" hidden>
+          <div class="rider-avatar">🛵</div>
+          <div><strong id="rider-name"></strong><br /><span class="small" id="rider-info"></span></div>
+          <button class="pill pill-small" id="rider-call" type="button">Call</button>
+        </div>
+      </div>
+      <div>
+        <svg class="map-svg" id="trk-map" viewBox="0 0 400 300" aria-label="Delivery map">
+          <rect width="400" height="300" fill="#fff3e4" />
+          <g stroke="#ead2bd" stroke-width="14" fill="none">
+            <path d="M0 60H400M0 160H400M0 250H400M70 0V300M190 0V300M320 0V300" />
+          </g>
+          <path id="route" d="M70 60 H190 V160 H320 V250" fill="none" stroke="#4a002a" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" />
+          <g transform="translate(70 60)"><circle r="16" fill="#74003d" /><text y="6" text-anchor="middle" font-size="16" fill="#fff">✚</text></g>
+          <g transform="translate(320 250)"><circle r="16" fill="#f00037" /><text y="6" text-anchor="middle" font-size="15">🏠</text></g>
+          <g id="rider-dot" transform="translate(70 60)"><circle r="14" fill="#fff" stroke="#f00037" stroke-width="3" /><text y="5" text-anchor="middle" font-size="14">🛵</text></g>
+        </svg>
+        <div class="trk-summary" id="trk-summary"></div>
+        <p class="small demo-note">Demo: this tracker is a simulation. Each step is sped up to a few seconds.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL SHEET -->
+  <div class="backdrop" id="pd-backdrop" hidden></div>
+  <div class="pd" id="pd" role="dialog" aria-modal="true" aria-labelledby="pd-name" hidden>
+    <button class="x pd-x" id="pd-close" aria-label="Close">✕</button>
+    <div class="pd-grid">
+      <div class="pd-ico" id="pd-ico"></div>
+      <div>
+        <span class="tag" id="pd-cat"></span>
+        <h3 id="pd-name"></h3>
+        <p class="pd-size" id="pd-size"></p>
+        <p class="pd-price" id="pd-price"></p>
+        <p class="pd-desc" id="pd-desc"></p>
+        <ul class="pd-points" id="pd-points"></ul>
+        <div class="pd-actions"><div id="pd-ctl"></div><button class="pill" id="pd-go">View cart</button></div>
+      </div>
+    </div>
+    <div class="pd-similar">
+      <p class="pd-sim-title">More in this category</p>
+      <div class="pd-sim" id="pd-sim"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="script.js?v=4"></script>
+</body>
+</html>
